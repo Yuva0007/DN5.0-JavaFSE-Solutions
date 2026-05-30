@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Local Community Event Portal</title>
+  <style>
+    /* Base styling */
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.5;
+      background-color: #f4f7fb;
+      color: #1c2a39;
+      margin: 0;
+      padding: 0 16px;
+    }
+
+    header,
+    main,
+    footer {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 16px 0;
+    }
+
+    nav ul {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: #0f4c81;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    #welcomeBanner {
+      background-color: #cfe4ff;
+      border: 1px solid #91b8ff;
+      border-radius: 12px;
+      padding: 18px;
+      margin: 18px 0;
+    }
+
+    .highlight {
+      background-color: #fff7c2;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .gallery img {
+      width: 100%;
+      max-width: 180px;
+      border: 3px solid #0f4c81;
+      border-radius: 10px;
+      display: block;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+    }
+
+    caption {
+      caption-side: bottom;
+      text-align: left;
+      margin-top: 6px;
+      font-style: italic;
+      color: #475569;
+    }
+
+    th,
+    td {
+      border: 1px solid #d6e1ef;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .event-card {
+      background-color: #ffffff;
+      border: 1px solid #d6e1ef;
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    form {
+      display: grid;
+      gap: 14px;
+      background: #ffffff;
+      padding: 18px;
+      border: 1px solid #d6e1ef;
+      border-radius: 14px;
+    }
+
+    label {
+      font-weight: 700;
+    }
+
+    input,
+    select,
+    textarea,
+    button {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #a9c2e6;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+
+    .flex-row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .flex-row > * {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .note {
+      color: #334155;
+      font-size: 0.95rem;
+    }
+
+    .output-box {
+      background: #eef6ff;
+      border: 1px dashed #88b1ff;
+      padding: 10px;
+      border-radius: 8px;
+      min-height: 40px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .gallery td {
+      padding: 10px;
+    }
+
+    .gallery caption {
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 768px) {
+      nav ul {
+        flex-direction: column;
+      }
+
+      .gallery img {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <!-- Navigation -->
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#events">Events</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="help.html" target="_blank">Help</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Home Section -->
+    <section id="home" class="event-card">
+      <div id="welcomeBanner">
+        <h1>Welcome to the Local Community Event Portal</h1>
+        <p>Register for city council events, explore local services, and stay connected.</p>
+        <p><span style="color: red; font-weight: bold;">Special Offer:</span> <span class="highlight">Free registration</span> for the first 50 residents.</p>
+      </div>
+      <p class="note">Use the navigation links above to jump to each section.</p>
+    </section>
+
+    <!-- Events Section -->
+    <section id="events" class="event-card">
+      <h2>Upcoming Community Events</h2>
+      <div class="gallery">
+        <table>
+          <tr>
+            <td><img src="https://via.placeholder.com/180x120?text=Market" alt="Community Market" title="Community Market" class="event-image" ondblclick="enlargeImage(event)"></td>
+            <td><img src="https://via.placeholder.com/180x120?text=Cleanup" alt="Park Cleanup" title="Park Cleanup" class="event-image" ondblclick="enlargeImage(event)"></td>
+            <td><img src="https://via.placeholder.com/180x120?text=Music" alt="Live Music" title="Live Music" class="event-image" ondblclick="enlargeImage(event)"></td>
+          </tr>
+          <tr>
+            <td><img src="https://via.placeholder.com/180x120?text=Workshop" alt="Art Workshop" title="Art Workshop" class="event-image" ondblclick="enlargeImage(event)"></td>
+            <td><img src="https://via.placeholder.com/180x120?text=Book+Drive" alt="Book Drive" title="Book Drive" class="event-image" ondblclick="enlargeImage(event)"></td>
+            <td><img src="https://via.placeholder.com/180x120?text=Festival" alt="Street Festival" title="Street Festival" class="event-image" ondblclick="enlargeImage(event)"></td>
+          </tr>
+          <caption>Double-click any image to enlarge it for a better view.</caption>
+        </table>
+      </div>
+    </section>
+
+    <!-- Registration Form -->
+    <section class="event-card">
+      <h2>Event Registration Form</h2>
+      <form id="registrationForm" onsubmit="return handleSubmit(event)">
+        <div class="flex-row">
+          <label for="fullName">Name</label>
+          <input id="fullName" name="fullName" type="text" placeholder="Enter your full name" required autofocus />
+        </div>
+
+        <div class="flex-row">
+          <label for="emailAddress">Email</label>
+          <input id="emailAddress" name="emailAddress" type="email" placeholder="example@domain.com" required />
+        </div>
+
+        <div class="flex-row">
+          <label for="eventDate">Event Date</label>
+          <input id="eventDate" name="eventDate" type="date" required />
+        </div>
+
+        <div class="flex-row">
+          <label for="eventType">Event Type</label>
+          <select id="eventType" name="eventType" onchange="updateFee(event)">
+            <option value="Town Hall">Town Hall</option>
+            <option value="Volunteer Day">Volunteer Day</option>
+            <option value="Fitness Walk">Fitness Walk</option>
+          </select>
+        </div>
+
+        <div class="flex-row">
+          <label for="comments">Message</label>
+          <textarea id="comments" name="comments" rows="4" placeholder="Tell us why you want to attend" onkeyup="countCharacters(event)" required></textarea>
+        </div>
+
+        <div class="flex-row">
+          <label for="phoneNumber">Phone Number</label>
+          <input id="phoneNumber" name="phoneNumber" type="tel" placeholder="123-456-7890" onblur="validatePhone(this)" />
+        </div>
+
+        <button type="submit" onclick="showClickMessage()">Register Now</button>
+        <output id="confirmation" class="output-box">Your registration details will appear here.</output>
+        <p id="charCount" class="note">Characters typed: 0</p>
+      </form>
+    </section>
+
+    <!-- Video Invite -->
+    <section class="event-card">
+      <h2>Video Invite</h2>
+      <video id="eventVideo" width="100%" controls oncanplay="showVideoReady()">
+        <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+      <p id="videoStatus" class="note">Video status will appear here.</p>
+    </section>
+
+    <!-- Preferences and Geolocation -->
+    <section class="event-card">
+      <h2>User Preferences & Nearby Event Finder</h2>
+      <button type="button" onclick="savePreference()">Save Preferred Event Type</button>
+      <button type="button" onclick="clearPreferences()">Clear Preferences</button>
+      <p id="preferenceMessage" class="note"></p>
+      <button type="button" onclick="findNearbyEvents()">Find Nearby Events</button>
+      <p id="geoResult" class="note"></p>
+    </section>
+  </main>
+
+  <footer>
+    <!-- Footer -->
+    <p>&copy; 2026 City Council Community Event Portal</p>
+  </footer>
+
+  <script>
+    const confirmationOutput = document.getElementById('confirmation');
+    const charCount = document.getElementById('charCount');
+    const eventTypeSelect = document.getElementById('eventType');
+    const preferenceMessage = document.getElementById('preferenceMessage');
+    const geoResult = document.getElementById('geoResult');
+
+    window.addEventListener('load', () => {
+      const savedType = localStorage.getItem('preferredEventType');
+      if (savedType) {
+        const option = Array.from(eventTypeSelect.options).find(opt => opt.value === savedType);
+        if (option) {
+          option.selected = true;
+          preferenceMessage.textContent = `Loaded saved preference: ${savedType}`;
+        }
+      }
+    });
+
+    window.addEventListener('beforeunload', (event) => {
+      const form = document.getElementById('registrationForm');
+      if (form.reportValidity()) {
+        event.preventDefault();
+        event.returnValue = 'You have unsaved changes. Are you sure you want to leave?';
+      }
+    });
+
+    function handleSubmit(event) {
+      event.preventDefault();
+      const name = document.getElementById('fullName').value;
+      const email = document.getElementById('emailAddress').value;
+      const date = document.getElementById('eventDate').value;
+      const type = eventTypeSelect.value;
+      confirmationOutput.textContent = `Thanks, ${name}! You are registered for ${type} on ${date}. A confirmation email will be sent to ${email}.`;
+      return false;
+    }
+
+    function showClickMessage() {
+      console.log('Submit button clicked.');
+    }
+
+    function validatePhone(input) {
+      const pattern = /^\d{3}-\d{3}-\d{4}$/;
+      if (input.value && !pattern.test(input.value)) {
+        alert('Please enter the phone number in 123-456-7890 format.');
+        input.focus();
+      }
+    }
+
+    function updateFee(event) {
+      const selected = event.target.value;
+      const feeMap = {
+        'Town Hall': '$0',
+        'Volunteer Day': '$5',
+        'Fitness Walk': '$10'
+      };
+      confirmationOutput.textContent = `Selected ${selected} with fee ${feeMap[selected]}.`;
+    }
+
+    function countCharacters(event) {
+      charCount.textContent = `Characters typed: ${event.target.value.length}`;
+    }
+
+    function enlargeImage(event) {
+      const img = event.target;
+      img.style.transform = img.style.transform === 'scale(1.2)' ? 'scale(1)' : 'scale(1.2)';
+      img.style.transition = 'transform 0.2s ease-in-out';
+    }
+
+    function showVideoReady() {
+      document.getElementById('videoStatus').textContent = 'Video ready to play.';
+    }
+
+    function savePreference() {
+      const selectedType = eventTypeSelect.value;
+      localStorage.setItem('preferredEventType', selectedType);
+      sessionStorage.setItem('temporarySelection', selectedType);
+      preferenceMessage.textContent = `Saved preference: ${selectedType}`;
+    }
+
+    function clearPreferences() {
+      localStorage.removeItem('preferredEventType');
+      sessionStorage.removeItem('temporarySelection');
+      preferenceMessage.textContent = 'Preferences cleared.';
+    }
+
+    function findNearbyEvents() {
+      if (!navigator.geolocation) {
+        geoResult.textContent = 'Geolocation is not supported by your browser.';
+        return;
+      }
+
+      geoResult.textContent = 'Locating...';
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          geoResult.textContent = `Latitude: ${position.coords.latitude.toFixed(4)}, Longitude: ${position.coords.longitude.toFixed(4)}`;
+        },
+        (error) => {
+          if (error.code === error.PERMISSION_DENIED) {
+            geoResult.textContent = 'Permission denied. Please allow location access to find nearby events.';
+          } else if (error.code === error.TIMEOUT) {
+            geoResult.textContent = 'Location request timed out. Try again.';
+          } else {
+            geoResult.textContent = `Error: ${error.message}`;
+          }
+        },
+        {
+          enableHighAccuracy: true,
+          timeout: 10000,
+          maximumAge: 0
+        }
+      );
+    }
+  </script>
+</body>
+</html>

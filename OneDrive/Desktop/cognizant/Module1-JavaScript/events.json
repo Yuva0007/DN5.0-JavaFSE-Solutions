@@ -1,0 +1,5 @@
+[
+  {"name":"Summer Music Night","date":"2026-07-15","seats":50,"category":"music","location":"Main Stage"},
+  {"name":"Farmers Market","date":"2026-06-01","seats":20,"category":"market","location":"Town Square"},
+  {"name":"Park Cleanup","date":"2026-05-20","seats":0,"category":"volunteer","location":"Riverside"}
+]

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module1 - JavaScript Exercises</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 16px; background:#f7fbff; color:#122;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+    .controls { display:flex; gap:10px; margin-bottom:12px; flex-wrap:wrap }
+    .event-list { display:grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap:12px; }
+    .card { background:#fff; padding:12px; border:1px solid #d9e7ff; border-radius:8px }
+    .spinner { display:none }
+  </style>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>Community Portal — JavaScript Exercises</h1>
+    <div class="controls">
+      <input id="searchInput" placeholder="Search by name..." />
+      <select id="categoryFilter">
+        <option value="all">All</option>
+        <option value="music">Music</option>
+        <option value="market">Market</option>
+        <option value="volunteer">Volunteer</option>
+      </select>
+      <button id="loadBtn">Load Events (fetch)</button>
+      <div id="spinner" class="spinner">Loading...</div>
+    </div>
+
+    <div id="eventContainer" class="event-list" aria-live="polite"></div>
+
+    <h2>Registration</h2>
+    <form id="regForm">
+      <input name="name" placeholder="Full name" required />
+      <input name="email" type="email" placeholder="Email" required />
+      <select name="eventSelect" id="eventSelect"></select>
+      <button id="registerBtn">Register</button>
+    </form>
+
+    <div id="messages"></div>
+  </div>
+  <script src="main.js"></script>
+</body>
+</html>

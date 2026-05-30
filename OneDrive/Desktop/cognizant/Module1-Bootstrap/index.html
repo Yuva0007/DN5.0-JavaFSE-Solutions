@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap 5 Exercises — CDN Demo</title>
+
+    <!-- Bootstrap 5 CSS via CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+      body { padding-top: 70px; }
+      .demo-section { padding: 2rem 0; }
+    </style>
+  </head>
+  <body>
+
+    <!-- Responsive Navbar (Exercise 10.1) -->
+    <nav class="navbar navbar-expand-md navbar-dark bg-primary fixed-top">
+      <div class="container">
+        <a class="navbar-brand" href="#">Community Portal</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+          <ul class="navbar-nav me-auto mb-2 mb-md-0">
+            <li class="nav-item"><a class="nav-link active" href="#grid">Grid</a></li>
+            <li class="nav-item"><a class="nav-link" href="#forms">Forms</a></li>
+            <li class="nav-item"><a class="nav-link" href="#components">Components</a></li>
+          </ul>
+          <form class="d-flex" role="search">
+            <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+            <button class="btn btn-outline-light" type="submit">Search</button>
+          </form>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container">
+
+      <!-- Grid exercises (3.1,4.1,4.2,5.1,5.2) -->
+      <section id="grid" class="demo-section">
+        <h2 class="display-6">Grid & Layout</h2>
+
+        <!-- Three columns responsive (Exercise 3.1) -->
+        <div class="row g-3 mb-4">
+          <div class="col-12 col-md-6 col-lg-4"><div class="p-3 border bg-light">Column A</div></div>
+          <div class="col-12 col-md-6 col-lg-4"><div class="p-3 border bg-light">Column B</div></div>
+          <div class="col-12 col-md-6 col-lg-4"><div class="p-3 border bg-light">Column C</div></div>
+        </div>
+
+        <!-- Sidebar layout (Exercise 4.1) -->
+        <div class="row mb-4">
+          <aside class="col-12 col-md-3 order-md-1">
+            <div class="p-3 border bg-white">Sidebar (col-md-3)</div>
+          </aside>
+          <section class="col-12 col-md-9 order-md-2">
+            <div class="p-3 border bg-white">Main content (col-md-9)</div>
+          </section>
+        </div>
+
+        <!-- Four equal columns (Exercise 4.2) -->
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-4 g-3">
+          <div class="col"><div class="p-3 border">1</div></div>
+          <div class="col"><div class="p-3 border">2</div></div>
+          <div class="col"><div class="p-3 border">3</div></div>
+          <div class="col"><div class="p-3 border">4</div></div>
+        </div>
+
+        <!-- Alignment (Exercise 5.1) -->
+        <div class="row mt-4 justify-content-center align-items-center" style="height:120px;">
+          <div class="col-6 text-center"><div class="p-3 border">Centered content</div></div>
+        </div>
+
+      </section>
+
+      <!-- Flex & Navbar utilities (Exercise 7.1,7.2) -->
+      <section id="flex" class="demo-section">
+        <h2 class="display-6">Flex Utilities</h2>
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-center p-3 border bg-light">
+          <div class="mb-2 mb-md-0">Left content</div>
+          <div>Center</div>
+          <div>Right</div>
+        </div>
+      </section>
+
+      <!-- Typography (Exercise 7.1,7.2) -->
+      <section id="typography" class="demo-section">
+        <h1 class="display-1">Display 1</h1>
+        <p class="lead">This is a lead paragraph using Bootstrap utilities.</p>
+        <p class="text-muted">Muted text example.</p>
+        <p class="fw-bold text-uppercase">Uppercase bold text</p>
+      </section>
+
+      <!-- Forms (Exercise 8.1,8.2) -->
+      <section id="forms" class="demo-section">
+        <h2>Forms</h2>
+        <form class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label">Name</label>
+            <input class="form-control" placeholder="Full name">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-control" placeholder="you@example.com">
+          </div>
+          <div class="col-12">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="subscribe">
+              <label class="form-check-label" for="subscribe">Subscribe</label>
+            </div>
+          </div>
+
+          <div class="col-12">
+            <div class="form-floating">
+              <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com">
+              <label for="floatingInput">Floating email input</label>
+            </div>
+          </div>
+
+          <div class="col-12">
+            <button type="submit" class="btn btn-primary">Submit</button>
+            <button type="button" class="btn btn-outline-secondary">Cancel</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Buttons & Button groups (Exercise 9.1,9.2) -->
+      <section id="components" class="demo-section">
+        <h2>Buttons & Components</h2>
+        <div class="mb-3">
+          <button class="btn btn-primary me-1">Primary</button>
+          <button class="btn btn-secondary me-1">Secondary</button>
+          <button class="btn btn-outline-success me-1">Outline Success</button>
+        </div>
+
+        <div class="mb-3">
+          <div class="btn-group" role="group">
+            <input type="checkbox" class="btn-check" id="btncheck1" autocomplete="off">
+            <label class="btn btn-outline-primary" for="btncheck1">Toggle 1</label>
+
+            <input type="checkbox" class="btn-check" id="btncheck2" autocomplete="off">
+            <label class="btn btn-outline-primary" for="btncheck2">Toggle 2</label>
+          </div>
+        </div>
+
+        <!-- Cards & Media (Exercise 11.1,11.2) -->
+        <div class="row g-3">
+          <div class="col-md-4">
+            <div class="card shadow-sm">
+              <img src="https://via.placeholder.com/600x300" class="card-img-top" alt="...">
+              <div class="card-body">
+                <h5 class="card-title">Profile Card</h5>
+                <p class="card-text">Using card utilities with shadow and rounded classes.</p>
+                <a href="#" class="btn btn-primary">Action</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-8">
+            <div class="d-flex align-items-start">
+              <img src="https://via.placeholder.com/100" class="me-3 rounded" alt="thumb">
+              <div>
+                <h5>Media title</h5>
+                <p>Content aligned to the right of the image.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Spacing utilities (Exercise 12) -->
+        <div class="mt-4 p-3 border bg-white">
+          <div class="mb-3">Margin bottom (m-3) example below</div>
+          <div class="m-3 p-2 bg-light">Box with margin and padding</div>
+        </div>
+
+        <!-- Colors & backgrounds (Exercise 13) -->
+        <div class="mt-4 p-3 bg-gradient bg-dark text-white rounded">
+          <h5>Dashboard header (bg-dark + bg-gradient)</h5>
+        </div>
+
+        <!-- Display & visibility (Exercise 14) -->
+        <div class="mt-4">
+          <div class="d-none d-md-block p-3 border">Shown on md and up</div>
+        </div>
+
+        <!-- Borders, shadows, rounded (Exercise 15) -->
+        <div class="mt-4">
+          <img src="https://via.placeholder.com/120" class="border border-primary border-3 rounded-circle" alt="avatar">
+        </div>
+
+        <!-- Positioning (Exercise 16) -->
+        <div class="position-relative mt-4" style="height:120px;">
+          <img src="https://via.placeholder.com/300x120" class="w-100 rounded" alt="banner">
+          <span class="position-absolute top-0 start-0 badge bg-danger">New</span>
+        </div>
+
+        <!-- Icons (Exercise 17) -->
+        <footer class="mt-4">
+          <a href="#" class="me-2 text-decoration-none"><i class="bi bi-facebook fs-3"></i></a>
+          <a href="#" class="me-2 text-decoration-none"><i class="bi bi-twitter fs-3"></i></a>
+          <a href="#" class="me-2 text-decoration-none"><i class="bi bi-instagram fs-3"></i></a>
+        </footer>
+
+        <!-- JS plugins: Modal & Accordion (Exercise 18) -->
+        <div class="mt-4">
+          <button class="btn btn-primary me-2" data-bs-toggle="modal" data-bs-target="#exampleModal">Open Modal</button>
+          <div class="accordion" id="demoAccordion">
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="headingOne">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne">Accordion Item</button>
+              </h2>
+              <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#demoAccordion">
+                <div class="accordion-body">Accordion content here.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- Modal markup -->
+    <div class="modal fade" id="exampleModal" tabindex="-1">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Modal title</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">This is a Bootstrap modal example.</div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            <button type="button" class="btn btn-primary">Save</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap Bundle JS with Popper via CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

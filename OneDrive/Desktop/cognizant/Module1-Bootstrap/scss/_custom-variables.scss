@@ -1,0 +1,8 @@
+// Custom Bootstrap variable overrides (Exercise 19.2)
+// Place this file in scss/ and import before Bootstrap's main SCSS when compiling.
+
+$primary: #0d6efd; // new primary color
+$border-radius: 0.75rem; // change default border radius
+
+// You can add more overrides here, for example:
+//$body-bg: #f8f9fa;

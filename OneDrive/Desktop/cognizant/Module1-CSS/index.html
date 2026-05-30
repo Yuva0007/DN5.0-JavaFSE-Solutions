@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Local Community Event Portal</title>
+  <style>
+    /* Embedded style: define body background color and default page tone */
+    body {
+      background-color: #eef3f8;
+      margin: 0;
+      min-height: 100vh;
+    }
+  </style>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header id="mainHeader">
+    <h1 style="color: red;">Local Community Event Portal</h1>
+    <nav>
+      <ul class="navList">
+        <li><a href="#events">Events</a></li>
+        <li><a href="#bulletin">Bulletin</a></li>
+        <li><a href="#schedule">Schedule</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h2>Discover local activities, workshops, and volunteer opportunities</h2>
+      <p>Stay connected with your city council and neighborhood organizations.</p>
+      <a class="cta-button" href="#events">Explore Events</a>
+    </section>
+
+    <section id="events" class="eventSection">
+      <h2>Featured Events</h2>
+      <div class="eventCard">
+        <h3>Spring Market</h3>
+        <p>Outdoor artisan market with family-friendly entertainment and food trucks.</p>
+        <ul>
+          <li>Date: May 20</li>
+          <li>Location: Riverside Park</li>
+          <li>Tickets: Free</li>
+        </ul>
+      </div>
+      <div class="eventCard">
+        <h3>Community Cleanup</h3>
+        <p>Join volunteers to clean local trails and green spaces in one morning.</p>
+        <ul>
+          <li>Date: June 3</li>
+          <li>Location: Elm Street</li>
+          <li>Bring: Gloves and water bottle</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="schedule" class="scheduleSection">
+      <h2>Event Schedule</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Time</th>
+            <th>Event</th>
+            <th>Venue</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>10:00 AM</td>
+            <td>Welcome Talk</td>
+            <td>Community Hall</td>
+          </tr>
+          <tr>
+            <td>11:30 AM</td>
+            <td>Live Music</td>
+            <td>Main Stage</td>
+          </tr>
+          <tr>
+            <td>01:00 PM</td>
+            <td>Kids Activity</td>
+            <td>Garden Pavilion</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="bulletin" class="bulletinSection">
+      <h2>Community Bulletin</h2>
+      <div class="articleColumns">
+        <article>
+          <h3>City Library Book Drive</h3>
+          <p>Donate gently used books this weekend and help grow the local library collection. The campaign supports literacy programs for children and seniors.</p>
+          <p>The collection boxes are located at the library entrance and at the community center foyer. Volunteers are available from 9 AM to 5 PM on Saturday.</p>
+        </article>
+        <article>
+          <h3>Garden Club Plant Swap</h3>
+          <p>Bring one plant and take another home. This event is perfect for gardeners who want to exchange seedlings, native perennials, and growing tips.</p>
+          <p>Light refreshments will be served. Membership is open to all neighborhood residents.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="feedbackSection">
+      <h2>Contact & Feedback</h2>
+      <form>
+        <label for="name">Name</label>
+        <input id="name" type="text" placeholder="Your name" />
+        <label for="email">Email</label>
+        <input id="email" type="email" placeholder="you@example.com" />
+        <label for="message">Message</label>
+        <textarea id="message" rows="4" placeholder="Share your feedback"></textarea>
+        <button type="submit" class="cta-button">Send Feedback</button>
+      </form>
+      <p class="note hidden">This note uses visibility:hidden. It consumes space but is invisible.</p>
+      <p class="note no-display">This text uses display:none. It is removed from layout flow.</p>
+    </section>
+  </main>
+</body>
+</html>
